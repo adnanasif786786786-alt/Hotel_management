@@ -35,3 +35,6 @@ bin/
 ### Build output ###
 bin/
 out/
+
+### Local configuration (copy db.properties.example instead) ###
+db.properties

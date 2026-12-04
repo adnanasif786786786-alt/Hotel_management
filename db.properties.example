@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------------------
+# Copy this file to db.properties and fill in your own values:
+#
+#     copy db.properties.example db.properties        (Windows)
+#     cp   db.properties.example db.properties        (Mac / Linux)
+#
+# db.properties is ignored by git, so your real password never leaves your PC.
+# Every setting below is optional: if the file is missing, these same defaults
+# are used (see Database.loadConfig in src/Database.java).
+# ---------------------------------------------------------------------------
+
+# --- MySQL connection ---
+# XAMPP's defaults are user "root" with no password. The app creates the
+# database and its tables on first run, so hotel_db need not exist yet.
+db.host=localhost
+db.port=3306
+db.name=hotel_db
+db.user=root
+
+# Leave empty for a fresh XAMPP install. If you set a root password in XAMPP,
+# put it here. Never commit this file with a real password in it.
+db.password=
+
+# --- Web app ---
+# The UI and the JSON API are served from http://localhost:<port>
+server.port=8080
+
+# ---------------------------------------------------------------------------
+# Environment variables override every setting above, which is how the
+# Dockerfile and hosting platforms configure the app:
+#
+#   DB_HOST  DB_PORT  DB_NAME  DB_USER  DB_PASSWORD   -> the settings above
+#   PORT                                              -> server.port
+#   HOST                                              -> the address the server
+#                                                        binds to (the container
+#                                                        sets HOST=0.0.0.0)
+# ---------------------------------------------------------------------------

@@ -17,8 +17,14 @@ Java backend + MySQL database + modern web UI.
 1. **MySQL**: XAMPP Control Panel se MySQL start karein.
    Database (`hotel_db`) aur tables app khud bana leta hai (`db/schema.sql`).
 2. **JDK 17+** install karein (PATH mein `javac` aur `java` honi chahiye).
-3. **Settings**: `db.properties` mein host, user aur password dekhein
-   (XAMPP ka default: user `root`, password khali).
+3. **Settings**: `db.properties.example` ki copy bana kar `db.properties`
+   rakhein, phir usmein host, user aur password set karein:
+   ```
+   copy db.properties.example db.properties
+   ```
+   XAMPP ka default: user `root`, password khali. `db.properties` git se
+   ignored hai, is liye aapka asli password kabhi commit nahi hota.
+   File na ho to app wohi defaults use kar leta hai.
 4. **Run**: `run.bat` double-click karein, ya terminal mein:
    ```
    run.bat
@@ -33,6 +39,7 @@ Java backend + MySQL database + modern web UI.
   - `HotelRepository.java`, `Database.java` – MySQL access (JDBC)
   - `PricingService`, `PricingStrategy*`, `PeakSeason`, `OffSeason`, `WeekendPricing` – pricing
 - `db/schema.sql` – tables and seed rooms
+- `db.properties.example` – settings template (copy to `db.properties`)
 - `web/` – UI (`index.html`, `styles.css`, `app.js`)
 - `lib/` – MySQL Connector/J driver
 
