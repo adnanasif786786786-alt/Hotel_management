@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HotelRes – Mukammal Project Report (A to Z)</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; --accent2:#7c3aed; --green:#16a34a; --orange:#ea580c; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; font-family:"Segoe UI", Roboto, Arial, sans-serif; background:#f6f7fb; color:var(--ink); line-height:1.6; }
+  header.hero { background:linear-gradient(135deg,#1e3a8a,#7c3aed); color:#fff; padding:44px 24px; text-align:center; }
+  header.hero h1 { margin:0 0 8px; font-size:2.1rem; }
+  header.hero p { margin:4px 0; opacity:.92; }
+  nav.toc { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  nav.toc ul { list-style:none; margin:0; padding:10px 16px; display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:center; font-size:.88rem; }
+  nav.toc a { color:var(--accent); text-decoration:none; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 60px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; margin:22px 0; }
+  h2 { margin:0 0 14px; font-size:1.45rem; border-left:5px solid var(--accent); padding-left:12px; }
+  h3 { margin:22px 0 8px; font-size:1.1rem; color:var(--accent2); }
+  h4 { margin:14px 0 6px; font-size:1rem; }
+  p, li { font-size:.97rem; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .note { background:#eff6ff; border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:12px 0; }
+  .warn { background:#fff7ed; border-left:4px solid var(--orange); padding:10px 14px; border-radius:8px; margin:12px 0; }
+  .good { background:#f0fdf4; border-left:4px solid var(--green); padding:10px 14px; border-radius:8px; margin:12px 0; }
+  code { background:#f1f5f9; padding:1px 6px; border-radius:5px; font-size:.88em; font-family:Consolas, monospace; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.9rem; }
+  th, td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:#f8fafc; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); }
+  .card { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fff; }
+  .card h4 { margin-top:0; }
+  .tag { display:inline-block; font-size:.74rem; padding:2px 8px; border-radius:999px; background:#e0e7ff; color:#3730a3; }
+  .tag.fe { background:#dcfce7; color:#166534; } .tag.be { background:#dbeafe; color:#1e40af; } .tag.db { background:#fef3c7; color:#92400e; } .tag.lg { background:#fae8ff; color:#86198f; }
+
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; justify-content:center; gap:8px; margin:10px 0; }
+  .flow .box { flex:1 1 170px; max-width:220px; border-radius:12px; padding:12px; color:#fff; text-align:center; font-size:.88rem; }
+  .flow .box b { display:block; font-size:1rem; margin-bottom:4px; }
+  .flow .arrow { align-self:center; font-size:1.5rem; color:var(--muted); }
+  .b-fe { background:#16a34a; } .b-be { background:#2563eb; } .b-biz { background:#7c3aed; } .b-db { background:#d97706; }
+
+  .chart { border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+  .chart h4 { margin:0 0 4px; }
+  .bars { display:flex; align-items:flex-end; gap:12px; height:240px; border-bottom:2px solid #cbd5e1; padding:0 6px; }
+  .group { flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end; }
+  .pair { display:flex; align-items:flex-end; gap:6px; height:100%; width:100%; justify-content:center; }
+  .bar { width:38px; border-radius:6px 6px 0 0; position:relative; min-height:2px; }
+  .bar span { position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:.74rem; white-space:nowrap; font-weight:600; }
+  .xlabel { text-align:center; font-size:.85rem; margin-top:6px; font-weight:600; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:.85rem; margin:6px 0; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+
+  .states { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:10px 0; }
+  .state { padding:10px 14px; border-radius:10px; font-weight:600; font-size:.88rem; color:#fff; text-align:center; min-width:130px; }
+  .arr { font-size:.9rem; color:var(--muted); }
+  .s-conf { background:#2563eb; } .s-in { background:#16a34a; } .s-out { background:#6b7280; } .s-can { background:#dc2626; }
+
+  .er { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .tbl { border:2px solid #d97706; border-radius:10px; overflow:hidden; background:#fff; }
+  .tbl header { background:#d97706; color:#fff; padding:6px 10px; font-weight:700; font-family:Consolas, monospace; }
+  .tbl ul { list-style:none; margin:0; padding:6px 10px; font-family:Consolas, monospace; font-size:.8rem; }
+  .tbl li { padding:2px 0; border-bottom:1px dashed #f1f5f9; }
+  .tbl li.pk { color:#b45309; font-weight:700; } .tbl li.fk { color:#7c3aed; }
+
+  ol.steps { counter-reset:step; padding-left:0; list-style:none; }
+  ol.steps li { position:relative; padding:8px 10px 8px 44px; margin:6px 0; background:#f8fafc; border-radius:8px; counter-increment:step; }
+  ol.steps li::before { content:counter(step); position:absolute; left:10px; top:8px; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; text-align:center; line-height:24px; font-size:.8rem; font-weight:700; }
+
+  .qa .q { background:#f5f3ff; border-left:5px solid var(--accent2); padding:10px 14px; border-radius:8px; margin:18px 0 6px; font-weight:700; }
+  .qa .a { padding:0 14px 6px; margin:0 0 6px; }
+  .qa .a p { margin:6px 0; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:20px; }
+  @media print { nav.toc { display:none; } section { page-break-inside:auto; } h2 { page-break-after:avoid; } .q { page-break-after:avoid; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>HotelRes – Hotel Reservation System</h1>
+  <p>Mukammal report: A se Z tak (shuru se aakhir tak)</p>
+  <p style="color:#e0e7ff">Java 17 · MySQL · HTML / CSS / JavaScript (vanilla)</p>
+  <p><a href="/_blob/55be603ec5678b422715fec7e7ad3dc1" style="color:#fff;font-weight:700">📄 PDF download karein</a></p>
+</header>
+
+<nav class="toc"><ul>
+  <li><a href="#p1">1. Project kya hai</a></li>
+  <li><a href="#p2">2. Glossary (mushkil alfaz)</a></li>
+  <li><a href="#p3">3. Tech stack</a></li>
+  <li><a href="#p4">4. Architecture</a></li>
+  <li><a href="#p5">5. Files – backend</a></li>
+  <li><a href="#p6">6. Files – frontend, DB, config</a></li>
+  <li><a href="#p7">7. Har feature ki flow</a></li>
+  <li><a href="#p8">8. Pricing (charts)</a></li>
+  <li><a href="#p9">9. Database (A to Z)</a></li>
+  <li><a href="#p10">10. API (A to Z)</a></li>
+  <li><a href="#p11">11. Security</a></li>
+  <li><a href="#p12">12. OOP aur design patterns</a></li>
+  <li><a href="#p13">13. Kamziyan aur future work</a></li>
+  <li><a href="#p14">14. Demo ka tareeka</a></li>
+  <li><a href="#p15">15. Teacher ke sawal aur jawab</a></li>
+</ul></nav>
+
+<main>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+  <h2>1. Project kya hai</h2>
+  <p>Yeh ek <b>hotel reservation system</b> hai. Isme hotel ke staff browser se login karke ye kaam karte hain:</p>
+  <ul>
+    <li>Rooms dekhna, aur kisi date par kaunse rooms khali hain</li>
+    <li>Guest ki booking banana (naam, phone, email, room, dates, add-ons)</li>
+    <li>Booking ka price pehle se dekhna (quote), book karne se pehle</li>
+    <li>Check-in, check-out, aur cancel karna</li>
+    <li>Dashboard par numbers dekhna (revenue, arrivals, check-ins)</li>
+    <li>Invoice (bill) dekhna aur print karna</li>
+    <li>Profile, password, photo badalna</li>
+    <li>Admin ke liye: naye staff accounts banana, hotel ka naam aur login page ka text badalna</li>
+  </ul>
+  <div class="grid">
+    <div class="card"><h4>Rooms (6 total)</h4>
+      <ul><li><b>Standard</b> 101, 102 – Rs. 5,000 per raat</li><li><b>Deluxe</b> 201, 202 – Rs. 8,000</li><li><b>Suite</b> 301, 302 – Rs. 12,000</li></ul>
+    </div>
+    <div class="card"><h4>Add-ons (4 total)</h4>
+      <ul><li>Breakfast – Rs. 1,000</li><li>Airport Pickup – Rs. 2,500</li><li>Extra Bed – Rs. 1,500</li><li>Late Checkout – Rs. 1,000</li></ul>
+    </div>
+    <div class="card"><h4>Roles</h4>
+      <ul><li><b>ADMIN</b>: sab kuch + staff banana + settings</li><li><b>STAFF</b>: bookings, rooms, dashboard, apni profile</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+  <h2>2. Glossary (mushkil alfaz, aasan zubaan mein)</h2>
+  <table>
+    <tr><th>Lafz</th><th>Matlab</th></tr>
+    <tr><td>Frontend</td><td>Jo browser mein dikhta hai: HTML (dhancha), CSS (rang aur layout), JavaScript (amal).</td></tr>
+    <tr><td>Backend</td><td>Server ka kaam: Java code jo requests lekar logic chalata hai aur data deta hai.</td></tr>
+    <tr><td>Database</td><td>Data ka pakka thikana. Yahan MySQL hai, jahan tables mein rows save hoti hain.</td></tr>
+    <tr><td>API</td><td>Rasta jis se frontend backend se baat karta hai. Yahan <code>/api/...</code> URLs hain.</td></tr>
+    <tr><td>HTTP</td><td>Browser aur server ke beech baat karne ka protocol. GET (lena) aur POST (bhejna) iske do tareeke hain.</td></tr>
+    <tr><td>JSON</td><td>Data ka text format, jaise <code>{"name":"Ali"}</code>. Server isi mein jawab deta hai.</td></tr>
+    <tr><td>JDBC</td><td>Java ka tareeqa jis se Java SQL database se baat karta hai.</td></tr>
+    <tr><td>SQL</td><td>Database se data mangne ki zubaan: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>.</td></tr>
+    <tr><td>Transaction</td><td>Kai database steps ek saath: ya sab save ho, ya kuch bhi nahi (<code>commit</code> / <code>rollback</code>).</td></tr>
+    <tr><td>Session</td><td>Login ke baad server ka yaad rakhna ke yeh user logged in hai. Cookie mein token hota hai.</td></tr>
+    <tr><td>Hashing</td><td>Password ko ek-tarfa tabdeeli karna taake asli password kabhi save na ho.</td></tr>
+    <tr><td>SPA</td><td>Single Page Application: ek hi HTML, aur JavaScript page ka content badalta hai, reload nahi hota.</td></tr>
+    <tr><td>Foreign key</td><td>Ek table ka column jo doosri table ki row ko refer kare.</td></tr>
+    <tr><td>Primary key (PK)</td><td>Har row ki unique pehchaan.</td></tr>
+    <tr><td>Overlap</td><td>Do bookings ki dates ka aapas mein takraana. Yeh double booking hai.</td></tr>
+    <tr><td>Enum</td><td>Fixed list ki values, jaise CONFIRMED, CHECKED_IN.</td></tr>
+    <tr><td>Abstract class</td><td>Adhoori parent class jo khud object nahi banti, sirf child ke liye template hai.</td></tr>
+    <tr><td>Interface</td><td>Sirf method ke naam ka contract. Jo class implement kare, woh methods likhti hai.</td></tr>
+    <tr><td>Record (Java)</td><td>Chhoti data class jisme fields aur getters khud bante hain (<code>Auth.Session</code>, <code>UserRepository.User</code>).</td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+  <h2>3. Tech stack (kya kya use hua)</h2>
+  <table>
+    <tr><th>Hissa</th><th>Technology</th><th>Kyun</th></tr>
+    <tr><td>Backend language</td><td>Java 17 (JDK)</td><td>Seekhne ke liye standard, aur strong typing.</td></tr>
+    <tr><td>HTTP server</td><td><code>com.sun.net.httpserver</code> (JDK ka built-in)</td><td>Koi framework nahi, isliye sab kuch samajh aata hai.</td></tr>
+    <tr><td>Database</td><td>MySQL (XAMPP ke zariye)</td><td>Relational data, foreign keys, transactions.</td></tr>
+    <tr><td>DB driver</td><td>MySQL Connector/J 8.4.0 (<code>lib/</code>)</td><td>Java aur MySQL ke beech bridge (JDBC).</td></tr>
+    <tr><td>Frontend</td><td>HTML5, CSS3, vanilla JavaScript</td><td>Koi build tool ya framework nahi.</td></tr>
+    <tr><td>Fonts</td><td>Google Fonts (Inter)</td><td>Sirf font ke liye.</td></tr>
+    <tr><td>Password hash</td><td>PBKDF2-HmacSHA256 (JDK mein built-in)</td><td>Secure hashing, extra library nahi.</td></tr>
+    <tr><td>Deploy</td><td>Docker (Eclipse Temurin 17)</td><td>Kisi bhi server par ek jaisa chalta hai.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+  <h2>4. Architecture (system ka dhancha)</h2>
+  <div class="flow">
+    <div class="box b-fe"><b>Browser</b>index.html + app.js + styles.css</div>
+    <div class="arrow">⇄ JSON</div>
+    <div class="box b-be"><b>WebServer</b>routes, login check, JSON</div>
+    <div class="arrow">⇄</div>
+    <div class="box b-biz"><b>ReservationFacade</b>+ pricing + payment</div>
+    <div class="arrow">⇄ SQL</div>
+    <div class="box b-db"><b>MySQL</b>hotel_db</div>
+  </div>
+  <h3>Teen layers ka kaam</h3>
+  <table>
+    <tr><th>Layer</th><th>Files</th><th>Kya karti hai</th><th>Kya NAHI karti</th></tr>
+    <tr><td>Presentation (UI)</td><td><code>web/*</code></td><td>Screen dikhana, input lena, <code>fetch</code> se API bulana</td><td>Price ya rules ka hisaab</td></tr>
+    <tr><td>HTTP / Controller</td><td><code>WebServer.java</code></td><td>Request padhna, login check, route karna, JSON aur error codes</td><td>Direct SQL (kuch exceptions ke saath: sessions, profile)</td></tr>
+    <tr><td>Business logic</td><td><code>ReservationFacade</code>, <code>BookingBuilder</code>, <code>Pricing*</code>, <code>PaymentService</code></td><td>Rules: dates, availability, price, status, cancel</td><td>HTTP ya HTML</td></tr>
+    <tr><td>Data access</td><td><code>HotelRepository</code>, <code>UserRepository</code>, <code>ProfileRepository</code>, <code>SettingsRepository</code></td><td>SQL queries</td><td>Business rules</td></tr>
+    <tr><td>Infrastructure</td><td><code>Database.java</code>, <code>Auth.java</code>, <code>Json.java</code></td><td>DB connection, password/session, JSON</td><td>–</td></tr>
+  </table>
+  <div class="note">Yeh <b>layered architecture</b> hai. Har layer sirf neeche wali layer ko call karti hai. Isse code badalna aasan hota hai: jaise pricing badalni ho to sirf pricing files chhedni hain.</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+  <h2>5. Files – Backend (<code>src/</code>), file-by-file</h2>
+
+  <h3>5.1 Entry aur server</h3>
+  <table>
+    <tr><th>File</th><th>Kaam (detail)</th></tr>
+    <tr><td><code>Main.java</code></td><td>Program yahan se shuru hota hai. Steps: (1) <code>Database.loadConfig()</code> settings padhta hai, (2) <code>Database.initialize()</code> schema chalata hai, (3) agar koi user na ho to <code>admin / admin123</code> banata hai, (4) <code>WebServer</code> banata aur start karta hai. Agar MySQL na mile to message dekar ruk jata hai.</td></tr>
+    <tr><td><code>WebServer.java</code></td><td>Sabse bari file (~680 lines). Teen <code>context</code>: <code>/api/</code> (API), <code>/</code> (static files). <code>handleApi()</code> pehle session check karta hai, phir <code>/auth</code>, <code>/profile</code>, <code>/users</code>, <code>/settings</code> ko alag handlers par bhejta hai, aur baaki sab <code>route()</code> ko. <code>route()</code> ek <code>switch</code> hai jo path aur method dekh kar facade ka method call karta hai. <code>handleStatic()</code> HTML/CSS/JS files bhejta hai, aur path traversal se bachata hai.</td></tr>
+    <tr><td><code>Json.java</code></td><td>Apna chhota JSON writer. <code>Map</code>, <code>List</code>, <code>String</code>, <code>Number</code>, <code>Boolean</code> ko JSON text banata hai.</td></tr>
+  </table>
+
+  <h3>5.2 Business logic</h3>
+  <table>
+    <tr><th>File</th><th>Kaam (detail)</th></tr>
+    <tr><td><code>ReservationFacade.java</code></td><td>Sab main functions: <code>allRooms</code>, <code>availableRooms</code>, <code>quote</code> (save nahi), <code>createBooking</code> (transaction), <code>allBookings</code>, <code>findBooking</code>, <code>checkIn</code>, <code>checkOut</code>, <code>cancelBooking</code>, <code>dashboard</code>. Private validation: <code>validateDates</code>, <code>requireRoom</code>.</td></tr>
+    <tr><td><code>BookingBuilder.java</code></td><td>Builder pattern. <code>setGuest</code>, <code>setRoom</code>, <code>setDates</code>, <code>addAddOn</code> (duplicate add-on nahi hota), <code>build()</code> validation karta hai: guest, room, dates null nahi; check-out &gt; check-in; date past mein nahi.</td></tr>
+    <tr><td><code>PricingService.java</code></td><td>Loop: check-in se check-out tak har raat (check-out ki raat shamil nahi). Har raat ke liye strategy chunti hai, price jodta hai, aur ek line text banata hai (<code>2026-03-02 - Off Season - Rs. 5000.0</code>). Add-on total alag. Booking mein <code>setPricing()</code> se roomCharge, addOnCharge, total set hote hain.</td></tr>
+    <tr><td><code>PricingStrategy.java</code></td><td>Interface: <code>calculatePrice(room, date)</code> aur <code>getStrategyName()</code>.</td></tr>
+    <tr><td><code>PricingStrategyFactory.java</code></td><td><code>getStrategy(date)</code>: Sat/Sun → Weekend; Jun/Jul/Aug/Dec → Peak; warna Off.</td></tr>
+    <tr><td><code>WeekendPricing.java</code></td><td>Base rate × 1.20.</td></tr>
+    <tr><td><code>PeakSeason.java</code></td><td>Base rate × 1.50.</td></tr>
+    <tr><td><code>OffSeason.java</code></td><td>Base rate × 1.00.</td></tr>
+    <tr><td><code>PaymentService.java</code></td><td><code>processPayment</code> hamesha true, console par "[PAYMENT] Charged". <code>refundPayment</code> console par "[REFUND]" print karta hai. Yeh dummy hai.</td></tr>
+    <tr><td><code>Invoice.java</code></td><td>Console invoice. <b>Use nahi hoti</b> (koi <code>new Invoice</code> nahi).</td></tr>
+  </table>
+
+  <h3>5.3 Domain models (data ki shakl)</h3>
+  <table>
+    <tr><th>File</th><th>Kaam</th></tr>
+    <tr><td><code>Room.java</code></td><td>Abstract parent: <code>roomNumber</code>, <code>baseRate</code>, abstract <code>getRoomType()</code>, <code>getAmenities()</code>.</td></tr>
+    <tr><td><code>StandardRoom.java</code>, <code>DeluxeRoom.java</code>, <code>Suite.java</code></td><td>Children. Base rate 5000 / 8000 / 12000. Amenities: Standard (WiFi, TV, Single Bed), Deluxe (+King Bed, Mini Bar), Suite (+Living Room, Jacuzzi).</td></tr>
+    <tr><td><code>Booking.java</code></td><td>Ek booking: id, guest, room, checkIn, checkOut, addOns, status, roomCharge, addOnCharge, totalAmount, priceDetails. Status default CONFIRMED.</td></tr>
+    <tr><td><code>BookingStatus.java</code></td><td>Enum: CONFIRMED, CHECKED_IN, CHECKED_OUT, CANCELLED.</td></tr>
+    <tr><td><code>Guest.java</code></td><td>name, phone, email.</td></tr>
+    <tr><td><code>AddOn.java</code></td><td>Enum with label aur price: BREAKFAST, AIRPORT_PICKUP, EXTRA_BED, LATE_CHECKOUT.</td></tr>
+  </table>
+
+  <h3>5.4 Database access (Repository)</h3>
+  <table>
+    <tr><th>File</th><th>Methods (kaam)</th></tr>
+    <tr><td><code>HotelRepository.java</code></td><td><code>findAllRooms</code>, <code>findRoom</code>, <code>findAvailableRooms</code> (NOT EXISTS overlap), <code>lockRoomIfFree</code> (FOR UPDATE + COUNT), <code>saveBooking</code> (guest, booking, add-ons, price lines: 4 inserts), <code>findBookings(id?)</code> (JOIN guests, add-ons aur price lines ko map karta hai), <code>updateStatus</code>. Private: <code>queryRooms</code>, <code>addOnsByBooking</code>, <code>priceLinesByBooking</code>, <code>createRoom(type, number)</code> (factory-jaisa).</td></tr>
+    <tr><td><code>UserRepository.java</code></td><td>Record <code>User</code>. <code>findByUsername</code>, <code>findFirstByRole</code>, <code>findAll</code>, <code>count</code>, <code>updateFullName</code>, <code>updatePasswordHash</code>, <code>insert</code>.</td></tr>
+    <tr><td><code>ProfileRepository.java</code></td><td>Record <code>Profile</code> (email, phone, jobTitle, avatar). <code>find</code>, <code>saveDetails</code> (INSERT ... ON DUPLICATE KEY UPDATE), <code>saveAvatar</code>.</td></tr>
+    <tr><td><code>SettingsRepository.java</code></td><td><code>get(key, fallback)</code>, <code>set(key, value)</code> (upsert).</td></tr>
+    <tr><td><code>Database.java</code></td><td>Config load (<code>db.properties</code>, env vars override), <code>connect()</code>, <code>initialize()</code> (schema ko <code>;</code> par tod kar chalana), <code>serverPort()</code> (env <code>PORT</code> ya properties).</td></tr>
+  </table>
+
+  <h3>5.5 Security aur helpers</h3>
+  <table>
+    <tr><th>File</th><th>Kaam</th></tr>
+    <tr><td><code>Auth.java</code></td><td>Hashing: <code>hashPassword</code> (16-byte salt, 65,536 iterations, 256-bit key), <code>verifyPassword</code> (constant-time). Sessions: <code>createSession</code> (32 random bytes → token, 8 ghante), <code>find</code> (expiry check), <code>renameSession</code>, <code>destroy</code>. Cookies: <code>tokenFromCookieHeader</code>, <code>sessionCookie</code> (HttpOnly, SameSite=Strict), <code>clearCookie</code>.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+  <h2>6. Files – Frontend, Database aur config</h2>
+
+  <h3>6.1 Frontend (<code>web/</code>)</h3>
+  <table>
+    <tr><th>File</th><th>Kaam (detail)</th></tr>
+    <tr><td><code>index.html</code></td><td>App ka dhancha: sidebar (menu links <code>#/dashboard</code>, <code>#/rooms</code>, <code>#/book</code>, <code>#/bookings</code>, <code>#/settings</code>, <code>#/profile</code>, sign out), topbar (page title, theme button, avatar), khali <code>&lt;section id="view"&gt;</code>, modal, toasts, aur file input photo ke liye.</td></tr>
+    <tr><td><code>app.js</code></td><td>Sab frontend logic (~1700 lines). Ek IIFE ke andar. Sections: prefs (theme, accent, density), <code>api()</code>, <code>toast</code>, <code>modal</code>, <code>confirmDialog</code>, dashboard, rooms (grid aur picker), book form (quote live), bookings table (filter, search, actions), invoice modal, settings (admin: login text, branding, staff), profile (form, photo cropper, password), <code>route()</code> (hash router), <code>handleAction()</code> (check-in/out/cancel), <code>init()</code> (session aur data load).</td></tr>
+    <tr><td><code>styles.css</code></td><td>Light/dark theme (CSS variables), sidebar, cards, tables, pills (status colors), modal, toasts, print styles.</td></tr>
+    <tr><td><code>login.html</code>, <code>login.css</code></td><td>Login page ka dhancha aur design (tower illustration ke saath).</td></tr>
+    <tr><td><code>login.js</code></td><td>Login form submit: <code>POST /api/auth/login</code>. Page load par <code>/api/auth/me</code> dekhta hai (agar pehle se login ho), aur <code>/api/auth/content</code> aur <code>/api/auth/brand</code> se hotel ka text aur naam laata hai. Errors dikhata hai.</td></tr>
+  </table>
+
+  <h3>6.2 Database (<code>db/schema.sql</code>)</h3>
+  <p>Schema ka kaam: database aur tables banana, aur 6 rooms ka seed data dalna. Har statement safe hai (<code>IF NOT EXISTS</code>, <code>INSERT IGNORE</code>), isliye har server start par chal sakta hai. Details section 9 mein hain.</p>
+
+  <h3>6.3 Config aur build files</h3>
+  <table>
+    <tr><th>File</th><th>Kaam</th></tr>
+    <tr><td><code>db.properties</code></td><td>Host (localhost), port (3306), database naam (hotel_db), user (root), password (khali), aur server port (8080).</td></tr>
+    <tr><td><code>run.bat</code></td><td>Windows script: <code>javac</code> se <code>src/</code> ko <code>bin/</code> mein compile karta hai, phir <code>java -cp "bin;lib\*;." Main</code> chalata hai.</td></tr>
+    <tr><td><code>Dockerfile</code></td><td>Do stage: pehle JDK se compile, phir JRE image mein sirf bin, lib, db, web copy. Environment variables se DB settings, aur <code>PORT</code> hosting platform se.</td></tr>
+    <tr><td><code>lib/mysql-connector-j-8.4.0.jar</code></td><td>MySQL JDBC driver.</td></tr>
+    <tr><td><code>README.md</code></td><td>Setup aur API ka short guide.</td></tr>
+    <tr><td><code>bin/</code>, <code>out/</code></td><td>Compiled <code>.class</code> files (generated). <code>out/</code> purani IDE build hai.</td></tr>
+    <tr><td><code>.idea/</code>, <code>hotel.iml</code></td><td>IntelliJ project files.</td></tr>
+    <tr><td><code>.gitignore</code>, <code>.dockerignore</code></td><td>Git aur Docker ko kin files ko ignore karna hai.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+  <h2>7. Har feature ki flow (step by step)</h2>
+
+  <h3>7.1 Login</h3>
+  <ol class="steps">
+    <li>User <code>login.html</code> par username aur password dalta hai.</li>
+    <li><code>login.js</code> <code>POST /api/auth/login</code> bhejta hai.</li>
+    <li>Server <code>findByUsername</code> se user lata hai. Agar nahi mila, ya password galat hai (<code>verifyPassword</code>), to 401 "Invalid username or password."</li>
+    <li>Sahi hai to <code>Auth.createSession</code> token banata hai aur <code>Set-Cookie: HR_SESSION=...</code> bhejta hai.</li>
+    <li>Browser <code>index.html</code> par jata hai. <code>init()</code> <code>/api/auth/me</code> aur <code>/api/profile</code> call karta hai, aur sidebar mein naam, role, avatar dikhta hai.</li>
+  </ol>
+
+  <h3>7.2 Rooms aur availability</h3>
+  <ol class="steps">
+    <li>Rooms page ya New booking par check-in aur check-out date chuni jati hai.</li>
+    <li><code>GET /api/rooms/available?checkIn=...&amp;checkOut=...</code> call hota hai.</li>
+    <li>Server: <code>validateDates</code> (check-out &gt; check-in, past nahi).</li>
+    <li>SQL: rooms jinke liye koi <b>non-cancelled</b> booking nahi, jahan <code>b.check_in &lt; checkOut</code> AND <code>b.check_out &gt; checkIn</code>. Yeh NOT EXISTS subquery hai.</li>
+    <li>Frontend har room ko "Available" ya "Booked" ke saath grid mein dikhata hai.</li>
+  </ol>
+
+  <h3>7.3 Price quote (preview)</h3>
+  <ol class="steps">
+    <li>Guest room aur dates chunta hai, aur add-ons tick karta hai.</li>
+    <li><code>updateQuote()</code> <code>GET /api/quote?roomNumber&amp;checkIn&amp;checkOut&amp;addon=...</code> call karta hai (har change par).</li>
+    <li>Server <code>quote()</code> karta hai: booking object banta hai, <b>par save nahi hota</b>.</li>
+    <li>Response mein roomCharge, addOnCharge, total, aur raat-wise details. Frontend summary dikhata hai.</li>
+  </ol>
+
+  <h3>7.4 Booking banana (sabse important)</h3>
+  <ol class="steps">
+    <li>Guest form bharta hai: naam aur phone zaroori hain. Email optional.</li>
+    <li><code>submitBooking()</code> <code>POST /api/bookings</code> bhejta hai (form-encoded body).</li>
+    <li><code>createBooking(p)</code> naam aur phone ko trim karta hai, khali ho to error.</li>
+    <li><code>ReservationFacade.createBooking</code>: room check, <code>BookingBuilder.build()</code> validation.</li>
+    <li>Transaction shuru (<code>autoCommit=false</code>).</li>
+    <li><code>lockRoomIfFree</code>: room row <code>FOR UPDATE</code> se lock. Phir overlap COUNT. Agar koi overlap ho to "Room is not available for the selected dates!".</li>
+    <li><code>calculateBookingPrice</code>: har raat ka price.</li>
+    <li><code>processPayment</code> (dummy). Agar false ho to "Payment Failed!".</li>
+    <li><code>saveBooking</code>: guests INSERT → bookings INSERT → booking_addons → booking_price_lines.</li>
+    <li><code>commit()</code>. Agar error aaye to <code>rollback()</code>.</li>
+    <li>Response: booking JSON, aur frontend success screen dikhata hai.</li>
+  </ol>
+
+  <h3>7.5 Check-in</h3>
+  <ol class="steps">
+    <li>Bookings table mein CONFIRMED booking par "Check in" button.</li>
+    <li><code>POST /api/bookings/{id}/checkin</code>.</li>
+    <li>Server: status CONFIRMED hona chahiye, <b>aur</b> aaj hi check-in date ho. Warna error.</li>
+    <li>Status CHECKED_IN ho jata hai. Dashboard ka "Checked in" count barh jata hai.</li>
+  </ol>
+
+  <h3>7.6 Check-out</h3>
+  <ol class="steps">
+    <li>CHECKED_IN booking par "Check out" button.</li>
+    <li><code>POST /api/bookings/{id}/checkout</code>.</li>
+    <li>Server: status CHECKED_IN hona chahiye. Date ki koi shart nahi.</li>
+    <li>Status CHECKED_OUT. Booking history mein rehti hai.</li>
+  </ol>
+
+  <h3>7.7 Cancel</h3>
+  <ol class="steps">
+    <li>CONFIRMED booking par "Cancel" button. Frontend confirm dialog dikhata hai.</li>
+    <li><code>POST /api/bookings/{id}/cancel</code>.</li>
+    <li>Server: status CONFIRMED hona chahiye. Phir <code>hoursLeft = check-in ki date − aaj ki date</code>, ghanton mein. Agar &lt; 24 to error.</li>
+    <li>Status CANCELLED. Ab yeh booking room ko block nahi karti (availability query CANCELLED ko ignore karti hai).</li>
+    <li><code>refundPayment</code> (console message, dummy).</li>
+  </ol>
+  <div class="warn">Example: check-in kal hai to hoursLeft = 24, cancel allowed. Check-in aaj hai to hoursLeft = 0, denied. Yani rule din ke hisaab se hai, exact ghante se nahi.</div>
+
+  <h3>7.8 Dashboard</h3>
+  <table>
+    <tr><th>Number</th><th>Kaise nikalta hai</th></tr>
+    <tr><td>Total rooms</td><td>Rooms table ki ginti (6)</td></tr>
+    <tr><td>Available tonight</td><td>Aaj se kal tak ke liye free rooms (availability query)</td></tr>
+    <tr><td>Arrivals today</td><td>CONFIRMED bookings jinka check-in aaj hai</td></tr>
+    <tr><td>Checked in</td><td>CHECKED_IN bookings</td></tr>
+    <tr><td>Active bookings</td><td>CONFIRMED + CHECKED_IN</td></tr>
+    <tr><td>Revenue</td><td>Sab bookings ka total_amount, <b>CANCELLED chhod kar</b></td></tr>
+  </table>
+  <p>Note: dashboard saari bookings load karke Java mein loop karta hai (SQL mein GROUP BY nahi). Chhote data ke liye theek hai.</p>
+
+  <h3>7.9 Invoice</h3>
+  <p>Bookings table ke "Invoice" button par <code>showInvoice(id)</code> <code>GET /api/bookings/{id}</code> call karta hai. Modal mein guest, room, dates, raat-wise price lines (<code>priceDetails</code>), add-ons, aur total dikhte hain. Print button se print ho sakta hai.</p>
+
+  <h3>7.10 Profile, photo aur password</h3>
+  <ul>
+    <li><b>Profile:</b> <code>POST /api/profile</code>. Validation: naam 2–120, email regex, phone regex, job title ≤80. Users table mein naam, user_profiles mein baaki. Session ka naam bhi update hota hai.</li>
+    <li><b>Photo:</b> frontend cropper se image crop karta hai, phir data URL (base64) bhejta hai <code>POST /api/profile/avatar</code>. Remove ke liye <code>/avatar/remove</code>.</li>
+    <li><b>Password:</b> <code>POST /api/auth/change-password</code>. Current password sahi hona chahiye, naya ≥8 aur purane se alag.</li>
+  </ul>
+
+  <h3>7.11 Staff banana (sirf ADMIN)</h3>
+  <p><code>POST /api/users</code> (ADMIN check ke baad). Validation: username 3–50 (letters, numbers, dot, dash, underscore), naam 2–120, password ≥8, username unique. Role hamesha STAFF hota hai. Password hash hokar save hota hai.</p>
+
+  <h3>7.12 Hotel branding aur login text (sirf ADMIN)</h3>
+  <ul>
+    <li><code>POST /api/settings/brand</code>: hotel naam 2–40, tagline ≤60. <code>app_settings</code> mein <code>hotel_name</code> aur <code>hotel_tagline</code>.</li>
+    <li><code>POST /api/settings/content</code>: login page ke text, <code>login_*</code> keys, har value ≤160 aur khali nahi.</li>
+    <li>Public read: <code>/api/auth/brand</code> aur <code>/api/auth/content</code> (login se pehle bhi, taake login page par text dikhe).</li>
+  </ul>
+
+  <h3>7.13 Logout</h3>
+  <p><code>POST /api/auth/logout</code>: server session token ko memory se hata deta hai, aur cookie ko Max-Age=0 kar deta hai. Frontend login page par bhej deta hai.</p>
+
+  <h3>7.14 Session expire ho to</h3>
+  <p>Har API call mein agar server 401 de, to <code>api()</code> user ko <code>login.html</code> par bhej deta hai.</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+  <h2>8. Pricing (charts ke saath)</h2>
+  <p>Har raat ke liye strategy <code>PricingStrategyFactory</code> chunti hai. Order ka dhyan rakhein:</p>
+  <ol class="steps">
+    <li>Sat ya Sun → Weekend (+20%)</li>
+    <li>Warna June, July, August ya December → Peak (+50%)</li>
+    <li>Warna → Off Season (normal)</li>
+  </ol>
+  <div class="note"><b>Weekend pehle hai.</b> Peak month ke weekend par sirf +20% lagta hai. Peak month ke weekday par +50%.</div>
+
+  <div class="chart">
+    <h4>Chart 1: Ek raat ka price (room type aur season ke hisaab se)</h4>
+    <p class="muted">Scale: Rs. 18,000 = poori height</p>
+    <div class="legend">
+      <span><i style="background:#60a5fa"></i>Off Season (×1.00)</span>
+      <span><i style="background:#fb923c"></i>Weekend (×1.20)</span>
+      <span><i style="background:#c084fc"></i>Peak Season (×1.50)</span>
+    </div>
+    <div class="bars">
+      <div class="group"><div class="pair">
+        <div class="bar" style="height:27.8%;background:#60a5fa"><span>5,000</span></div>
+        <div class="bar" style="height:33.3%;background:#fb923c"><span>6,000</span></div>
+        <div class="bar" style="height:41.7%;background:#c084fc"><span>7,500</span></div>
+      </div><div class="xlabel">Standard (base 5,000)</div></div>
+      <div class="group"><div class="pair">
+        <div class="bar" style="height:44.4%;background:#60a5fa"><span>8,000</span></div>
+        <div class="bar" style="height:53.3%;background:#fb923c"><span>9,600</span></div>
+        <div class="bar" style="height:66.7%;background:#c084fc"><span>12,000</span></div>
+      </div><div class="xlabel">Deluxe (base 8,000)</div></div>
+      <div class="group"><div class="pair">
+        <div class="bar" style="height:66.7%;background:#60a5fa"><span>12,000</span></div>
+        <div class="bar" style="height:80%;background:#fb923c"><span>14,400</span></div>
+        <div class="bar" style="height:100%;background:#c084fc"><span>18,000</span></div>
+      </div><div class="xlabel">Suite (base 12,000)</div></div>
+    </div>
+    <p class="muted">Peak month ke weekend ki raat Standard ke liye = 6,000 (weekend rule priority).</p>
+  </div>
+
+  <div class="chart">
+    <h4>Chart 2: Add-on services ki prices</h4>
+    <div class="bars" style="height:200px">
+      <div class="group"><div class="pair"><div class="bar" style="height:40%;background:#14b8a6"><span>1,000</span></div></div><div class="xlabel">Breakfast</div></div>
+      <div class="group"><div class="pair"><div class="bar" style="height:100%;background:#0d9488"><span>2,500</span></div></div><div class="xlabel">Airport Pickup</div></div>
+      <div class="group"><div class="pair"><div class="bar" style="height:60%;background:#14b8a6"><span>1,500</span></div></div><div class="xlabel">Extra Bed</div></div>
+      <div class="group"><div class="pair"><div class="bar" style="height:40%;background:#14b8a6"><span>1,000</span></div></div><div class="xlabel">Late Checkout</div></div>
+    </div>
+  </div>
+
+  <h3>Misaal 1: Standard room, 2 raatein, off-season, Breakfast</h3>
+  <table>
+    <tr><th>Raat</th><th>Din</th><th>Strategy</th><th>Price</th></tr>
+    <tr><td>1</td><td>Monday</td><td>Off Season</td><td>5,000</td></tr>
+    <tr><td>2</td><td>Tuesday</td><td>Off Season</td><td>5,000</td></tr>
+    <tr><td colspan="3"><b>Room total</b></td><td><b>10,000</b></td></tr>
+    <tr><td colspan="3"><b>Add-on (Breakfast)</b></td><td><b>1,000</b></td></tr>
+    <tr><td colspan="3"><b>GRAND TOTAL</b></td><td><b>11,000</b></td></tr>
+  </table>
+  <p class="muted">Check-out ki raat count nahi hoti. Monday se Wednesday check-out = 2 raatein.</p>
+
+  <h3>Misaal 2: Deluxe room, Friday se Sunday (2 raatein), peak month (July)</h3>
+  <table>
+    <tr><th>Raat</th><th>Din</th><th>Strategy</th><th>Price</th></tr>
+    <tr><td>1</td><td>Friday</td><td>Peak Season (July, weekday, ×1.50)</td><td>8,000 × 1.5 = 12,000</td></tr>
+    <tr><td>2</td><td>Saturday</td><td>Weekend (weekend pehle)</td><td>8,000 × 1.2 = 9,600</td></tr>
+    <tr><td colspan="3"><b>Total (add-on nahi)</b></td><td><b>21,600</b></td></tr>
+  </table>
+  <p class="muted">Yeh example dikhata hai ke har raat alag strategy ho sakti hai.</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+  <h2>9. Database (A to Z)</h2>
+  <p>Database naam: <code>hotel_db</code>, charset <code>utf8mb4</code>. Total 8 tables.</p>
+  <div class="er">
+    <div class="tbl"><header>rooms</header><ul>
+      <li class="pk">room_number  INT  PK</li>
+      <li>room_type  ENUM(STANDARD, DELUXE, SUITE)</li></ul></div>
+    <div class="tbl"><header>guests</header><ul>
+      <li class="pk">id  INT AUTO_INCREMENT  PK</li>
+      <li>name VARCHAR(120), phone VARCHAR(30), email VARCHAR(120)</li></ul></div>
+    <div class="tbl"><header>bookings</header><ul>
+      <li class="pk">id  INT AUTO_INCREMENT  PK</li>
+      <li class="fk">guest_id → guests.id</li>
+      <li class="fk">room_number → rooms.room_number</li>
+      <li>check_in, check_out  DATE</li>
+      <li>room_charge, addon_charge, total_amount  DECIMAL(10,2)</li>
+      <li>status ENUM(...4 values), default CONFIRMED</li>
+      <li>created_at TIMESTAMP</li>
+      <li>INDEX (room_number, check_in, check_out)</li></ul></div>
+    <div class="tbl"><header>booking_addons</header><ul>
+      <li class="pk">(booking_id, addon)  PK</li>
+      <li class="fk">booking_id → bookings.id ON DELETE CASCADE</li>
+      <li>addon VARCHAR(30), price DECIMAL(10,2)</li></ul></div>
+    <div class="tbl"><header>booking_price_lines</header><ul>
+      <li class="pk">(booking_id, line_no)  PK</li>
+      <li class="fk">booking_id → bookings.id ON DELETE CASCADE</li>
+      <li>description VARCHAR(255)</li></ul></div>
+    <div class="tbl"><header>users</header><ul>
+      <li class="pk">id  INT AUTO_INCREMENT  PK</li>
+      <li>username VARCHAR(50) UNIQUE</li>
+      <li>password_hash VARCHAR(255)</li>
+      <li>full_name VARCHAR(120)</li>
+      <li>role ENUM(ADMIN, STAFF) default STAFF</li></ul></div>
+    <div class="tbl"><header>user_profiles</header><ul>
+      <li class="pk">user_id  INT  PK</li>
+      <li class="fk">user_id → users.id ON DELETE CASCADE</li>
+      <li>email, phone, job_title, avatar MEDIUMTEXT NULL</li>
+      <li>updated_at (auto update)</li></ul></div>
+    <div class="tbl"><header>app_settings</header><ul>
+      <li class="pk">setting_key  VARCHAR(60)  PK</li>
+      <li>setting_value VARCHAR(255)</li>
+      <li>Default: hotel_name, hotel_tagline</li></ul></div>
+  </div>
+
+  <h3>9.1 Relationships</h3>
+  <table>
+    <tr><th>Rishta</th><th>Type</th><th>Matlab</th></tr>
+    <tr><td>guests → bookings</td><td>1 : N</td><td>Ek guest, kai bookings</td></tr>
+    <tr><td>rooms → bookings</td><td>1 : N</td><td>Ek room, kai bookings (alag dates)</td></tr>
+    <tr><td>bookings → booking_addons</td><td>1 : N</td><td>Ek booking, kai add-ons</td></tr>
+    <tr><td>bookings → booking_price_lines</td><td>1 : N</td><td>Ek booking, raat-wise lines</td></tr>
+    <tr><td>users → user_profiles</td><td>1 : 1</td><td>Har user ki ek profile</td></tr>
+  </table>
+
+  <h3>9.2 Constraints aur indexes ka matlab</h3>
+  <ul>
+    <li><b>PRIMARY KEY:</b> har row unique. Composite PK (booking_id, addon) ka matlab ek booking mein ek hi add-on do baar nahi.</li>
+    <li><b>FOREIGN KEY:</b> galat room ya guest id save nahi hoti.</li>
+    <li><b>ON DELETE CASCADE:</b> parent delete ho to child rows bhi delete (add-ons, price lines, profile).</li>
+    <li><b>UNIQUE (username):</b> do users ka ek hi username nahi ho sakta.</li>
+    <li><b>INDEX (room_number, check_in, check_out):</b> availability query tez chalti hai.</li>
+    <li><b>DECIMAL(10,2):</b> paise ke liye exact.</li>
+    <li><b>ENUM:</b> status sirf 4 values le sakta hai.</li>
+    <li><b>DEFAULT:</b> status default CONFIRMED, role default STAFF.</li>
+  </ul>
+
+  <h3>9.3 Important SQL queries (asal code se)</h3>
+  <table>
+    <tr><th>Kaam</th><th>Query ka dhancha</th></tr>
+    <tr><td>Free rooms</td><td><code>SELECT ... FROM rooms r WHERE NOT EXISTS (SELECT 1 FROM bookings b WHERE b.room_number = r.room_number AND b.status &lt;&gt; 'CANCELLED' AND b.check_in &lt; ? AND b.check_out &gt; ?) ORDER BY r.room_number</code></td></tr>
+    <tr><td>Room lock</td><td><code>SELECT room_number FROM rooms WHERE room_number = ? FOR UPDATE</code></td></tr>
+    <tr><td>Overlap count</td><td><code>SELECT COUNT(*) FROM bookings WHERE room_number = ? AND status &lt;&gt; 'CANCELLED' AND check_in &lt; ? AND check_out &gt; ?</code></td></tr>
+    <tr><td>Bookings list</td><td><code>SELECT ... FROM bookings b JOIN guests g ON g.id = b.guest_id [WHERE b.id = ?]</code>, phir add-ons aur price lines alag query se</td></tr>
+    <tr><td>Status update</td><td><code>UPDATE bookings SET status = ? WHERE id = ?</code></td></tr>
+    <tr><td>Profile save</td><td><code>INSERT INTO user_profiles ... ON DUPLICATE KEY UPDATE ...</code></td></tr>
+    <tr><td>Settings save</td><td><code>INSERT INTO app_settings ... ON DUPLICATE KEY UPDATE ...</code></td></tr>
+  </table>
+
+  <div class="note">Guest ka record har booking par naya insert hota hai. Same guest dobara aaye to naya row banta hai. Yeh ek design choice hai, aur ek improvement hai (guests ko phone se dedupe karna).</div>
+  <div class="note">Default data: 6 rooms aur 2 settings. Admin user Main.java banata hai, schema nahi.</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p10">
+  <h2>10. API (A to Z)</h2>
+  <p>Sab routes <code>/api</code> ke neeche. Login ke baad cookie khud jaati hai. Sab responses JSON hain. Errors mein <code>{"error":"..."}</code>.</p>
+  <table>
+    <tr><th>Method</th><th>Path</th><th>Kaam</th><th>Kaun</th></tr>
+    <tr><td>POST</td><td>/auth/login</td><td>Login, cookie set</td><td>Sab</td></tr>
+    <tr><td>GET</td><td>/auth/me</td><td>Kaun login hai</td><td>Logged-in</td></tr>
+    <tr><td>POST</td><td>/auth/logout</td><td>Session khatam</td><td>Logged-in</td></tr>
+    <tr><td>POST</td><td>/auth/change-password</td><td>Password badalna</td><td>Logged-in</td></tr>
+    <tr><td>GET</td><td>/auth/brand, /auth/content, /auth/preview</td><td>Login page ka text aur naam</td><td>Sab (public)</td></tr>
+    <tr><td>GET</td><td>/rooms</td><td>Saare rooms</td><td>Logged-in</td></tr>
+    <tr><td>GET</td><td>/rooms/available?checkIn&amp;checkOut</td><td>Free rooms</td><td>Logged-in</td></tr>
+    <tr><td>GET</td><td>/quote?roomNumber&amp;checkIn&amp;checkOut&amp;addon</td><td>Price preview</td><td>Logged-in</td></tr>
+    <tr><td>GET</td><td>/addons</td><td>Add-on list</td><td>Logged-in</td></tr>
+    <tr><td>GET</td><td>/bookings</td><td>Saari bookings</td><td>Logged-in</td></tr>
+    <tr><td>GET</td><td>/bookings/{id}</td><td>Ek booking (invoice)</td><td>Logged-in</td></tr>
+    <tr><td>POST</td><td>/bookings</td><td>Naya booking</td><td>Logged-in</td></tr>
+    <tr><td>POST</td><td>/bookings/{id}/checkin · checkout · cancel</td><td>Status change</td><td>Logged-in</td></tr>
+    <tr><td>GET</td><td>/stats</td><td>Dashboard</td><td>Logged-in</td></tr>
+    <tr><td>GET / POST</td><td>/profile</td><td>Apni profile dekhna / badalna</td><td>Logged-in</td></tr>
+    <tr><td>GET</td><td>/profile/admin</td><td>Admin ka card (dashboard par)</td><td>Logged-in</td></tr>
+    <tr><td>POST</td><td>/profile/avatar, /profile/avatar/remove</td><td>Photo set / remove</td><td>Logged-in</td></tr>
+    <tr><td>GET / POST</td><td>/users</td><td>Staff list / naya staff</td><td><b>ADMIN</b></td></tr>
+    <tr><td>GET</td><td>/settings/brand, /settings/content</td><td>Branding aur login text dekhna</td><td>Logged-in</td></tr>
+    <tr><td>POST</td><td>/settings/brand, /settings/content</td><td>Branding aur login text badalna</td><td><b>ADMIN</b></td></tr>
+  </table>
+
+  <h3>Error codes</h3>
+  <table>
+    <tr><th>Code</th><th>Kab</th><th>Misaal message</th></tr>
+    <tr><td>400</td><td>Validation ya business rule</td><td>"Room is not available for the selected dates!"</td></tr>
+    <tr><td>401</td><td>Login nahi</td><td>"Please sign in to continue."</td></tr>
+    <tr><td>403</td><td>Role nahi</td><td>"Only the administrator can manage staff accounts."</td></tr>
+    <tr><td>404</td><td>Booking ya endpoint nahi mila</td><td>"Booking not found: 5"</td></tr>
+    <tr><td>500</td><td>Database ya unexpected error</td><td>"Database error: ..." / "Unexpected server error."</td></tr>
+  </table>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="p11">
+  <h2>11. Security (A to Z)</h2>
+  <table>
+    <tr><th>Topic</th><th>Project mein kya hai</th></tr>
+    <tr><td>Password storage</td><td>PBKDF2-HmacSHA256, 65,536 iterations, random 16-byte salt, 256-bit key. Format: <code>iterations$salt$hash</code>.</td></tr>
+    <tr><td>Password compare</td><td><code>MessageDigest.isEqual</code> (constant-time).</td></tr>
+    <tr><td>Session token</td><td>32 random bytes, Base64 URL-safe. Server memory mein.</td></tr>
+    <tr><td>Session expiry</td><td>8 ghante. Expire par <code>find()</code> null deta hai aur entry hat jati hai.</td></tr>
+    <tr><td>Cookie flags</td><td><code>HttpOnly</code> (JS nahi padh sakta, XSS se bachav), <code>SameSite=Strict</code> (CSRF se kaafi bachav), <code>Path=/</code>, <code>Max-Age</code>.</td></tr>
+    <tr><td>Har API par auth</td><td><code>handleApi()</code> mein session check, sirf <code>/auth/*</code> chhod kar.</td></tr>
+    <tr><td>Role check</td><td>Server par <code>session.role()</code> se (UI par nahi).</td></tr>
+    <tr><td>SQL injection</td><td>Sab queries <code>PreparedStatement</code> se, values <code>?</code> mein.</td></tr>
+    <tr><td>Path traversal</td><td>Static files mein <code>normalize()</code> + <code>startsWith(webRoot)</code>.</td></tr>
+    <tr><td>Input validation</td><td>Naam, phone, email, username, lengths, dates, room number, add-on code (enum se <code>valueOf</code>).</td></tr>
+    <tr><td>Default password</td><td><code>admin / admin123</code>, console warning deta hai.</td></tr>
+  </table>
+  <div class="warn"><b>Kamzoriyan:</b> Sessions memory mein (restart par logout). DB password plain text <code>db.properties</code> mein. Default admin password. Login par rate limit nahi hai. HTTPS nahi (local project hai).</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="p12">
+  <h2>12. OOP aur Design Patterns</h2>
+  <h3>12.1 OOP concepts jo project mein hain</h3>
+  <table>
+    <tr><th>Concept</th><th>Misaal project se</th></tr>
+    <tr><td>Encapsulation</td><td><code>Booking</code> ke fields private hain, getters/setters se access. <code>getAddOns()</code> copy return karta hai.</td></tr>
+    <tr><td>Inheritance</td><td><code>StandardRoom extends Room</code>, <code>DeluxeRoom</code>, <code>Suite</code>.</td></tr>
+    <tr><td>Abstraction</td><td><code>Room</code> abstract hai, <code>getRoomType()</code> abstract method.</td></tr>
+    <tr><td>Polymorphism</td><td>Pricing: <code>PricingStrategy strategy = ...;</code> ka <code>calculatePrice</code> har strategy mein alag chalta hai.</td></tr>
+    <tr><td>Interface</td><td><code>PricingStrategy</code>.</td></tr>
+    <tr><td>Enum</td><td><code>BookingStatus</code>, <code>AddOn</code> (enum mein field aur constructor bhi).</td></tr>
+    <tr><td>Record</td><td><code>Auth.Session</code>, <code>UserRepository.User</code>, <code>ProfileRepository.Profile</code>.</td></tr>
+    <tr><td>Static methods</td><td><code>Auth.hashPassword</code>, <code>PricingStrategyFactory.getStrategy</code>.</td></tr>
+  </table>
+
+  <h3>12.2 Design patterns</h3>
+  <div class="grid">
+    <div class="card"><h4>Facade</h4><p><code>ReservationFacade</code>: ek call mein sab steps.</p></div>
+    <div class="card"><h4>Builder</h4><p><code>BookingBuilder</code>: step by step banana, <code>build()</code> par validation.</p></div>
+    <div class="card"><h4>Strategy</h4><p><code>PricingStrategy</code> + teen classes. Naya season = nayi class.</p></div>
+    <div class="card"><h4>Factory</h4><p><code>PricingStrategyFactory.getStrategy(date)</code> aur <code>HotelRepository.createRoom(type, number)</code>.</p></div>
+    <div class="card"><h4>Repository</h4><p>SQL ek jagah. Business logic database se alag.</p></div>
+    <div class="card"><h4>Template Method (abstract)</h4><p><code>Room</code> parent mein common fields, children mein type-specific.</p></div>
+  </div>
+  <h3>12.3 SOLID principles ki misaal</h3>
+  <ul>
+    <li><b>Open/Closed:</b> naya pricing season add karne ke liye sirf nayi class.</li>
+    <li><b>Single Responsibility:</b> Repository sirf SQL, Facade sirf flow, Auth sirf security.</li>
+    <li><b>Dependency Inversion (kuch had tak):</b> <code>ReservationFacade</code> ko <code>HotelRepository</code> constructor se milta hai.</li>
+  </ul>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="p13">
+  <h2>13. Kamziyan aur future work</h2>
+  <table>
+    <tr><th>Kamzori</th><th>Behtari (future)</th></tr>
+    <tr><td>Payment dummy hai</td><td>Razorpay / Stripe jaisa gateway</td></tr>
+    <tr><td>Pricing code mein hardcoded</td><td>Settings table ya admin page se rates</td></tr>
+    <tr><td>Sessions memory mein</td><td>Database ya Redis mein sessions</td></tr>
+    <tr><td>Guest dedupe nahi</td><td>Phone se guest ko pehchanna</td></tr>
+    <tr><td>Cancel rule sirf date se</td><td>Exact time (hours) ka check, aur refund policy</td></tr>
+    <tr><td>Dashboard mein Java loop</td><td>SQL aggregation (SUM, COUNT, GROUP BY)</td></tr>
+    <tr><td><code>WebServer.java</code> (~680 lines) aur <code>app.js</code> (~1700)</td><td>Controllers aur modules mein todna</td></tr>
+    <tr><td>Unit tests nahi</td><td>JUnit tests for pricing aur overlap</td></tr>
+    <tr><td>Invoice class unused</td><td>Ya use karein (PDF invoice), ya hata dein</td></tr>
+    <tr><td>Generated folders repo mein</td><td><code>.gitignore</code> mein <code>bin/</code>, <code>out/</code></td></tr>
+    <tr><td>Default admin password</td><td>First login par password change force karna</td></tr>
+    <tr><td>Date-only cancel aur check-in</td><td>Late check-in aur early arrival handle karna</td></tr>
+  </table>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="p14">
+  <h2>14. Demo ka tareeqa (teacher ke saamne)</h2>
+  <ol class="steps">
+    <li>XAMPP mein MySQL start karein.</li>
+    <li><code>run.bat</code> double-click karein. Console mein "Hotel Reservation System chal raha hai" aana chahiye.</li>
+    <li><code>http://localhost:8080</code> kholein. <code>admin / admin123</code> se login.</li>
+    <li>Dashboard dikhayein: numbers kaise aate hain.</li>
+    <li>Rooms page: aaj se 2 din ki date chun kar free rooms dikhayein.</li>
+    <li>New booking: naam, phone, room, dates, Breakfast add-on. Price preview dekhein. Confirm karein.</li>
+    <li>Bookings: naya booking dikhayein. Aaj ka check-in date ho to Check in dabayein, phir Check out.</li>
+    <li>Ek aur booking cancel karein (24 ghante se pehle), aur status CANCELLED dekhein.</li>
+    <li>Invoice dikhayein aur print option.</li>
+    <li>Settings: admin ka hotel naam badal kar dikhayein (sirf admin).</li>
+    <li>Code mein <code>ReservationFacade.createBooking()</code> aur <code>PricingStrategyFactory</code> dikhayein.</li>
+  </ol>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="p15">
+  <h2>15. Teacher ke sawal aur jawab</h2>
+  <p class="muted">Har sawal ke neeche uska jawab diya gaya hai.</p>
+  <div class="qa">
+
+    <div class="q">Q1. Yeh project kis cheez ka hai?</div>
+    <div class="a"><p>Yeh ek hotel ka reservation system hai. Staff login karke rooms ki availability dekh sakta hai, booking bana sakta hai, check-in/check-out aur cancel kar sakta hai, aur invoice dekh sakta hai. Admin staff accounts bana sakta hai.</p></div>
+
+    <div class="q">Q2. Frontend, backend aur database kaun se hain?</div>
+    <div class="a"><p><b>Frontend:</b> HTML, CSS, vanilla JavaScript (<code>web/</code>). <b>Backend:</b> Java 17, JDK ka built-in HTTP server (<code>src/</code>). <b>Database:</b> MySQL (JDBC driver ke zariye).</p></div>
+
+    <div class="q">Q3. Frontend aur backend aapas mein kaise baat karte hain?</div>
+    <div class="a"><p>Browser <code>fetch()</code> se <code>/api/...</code> par HTTP request bhejta hai (GET ya POST). Backend JSON jawab deta hai. Login ka cookie har request ke saath jaata hai, isse server user ko pehchanta hai.</p></div>
+
+    <div class="q">Q4. Architecture kya hai? Layers kaun si hain?</div>
+    <div class="a"><p>Layered architecture: Presentation (web/ + WebServer), Business Logic (ReservationFacade, Pricing, Builder), Data Access (Repositories), aur Database. Har layer sirf neeche wali ko call karti hai.</p></div>
+
+    <div class="q">Q5. Ek booking banane ka poora process batayein.</div>
+    <div class="a"><p>Form → <code>POST /api/bookings</code> → session check → <code>createBooking()</code> validate karta hai → transaction shuru → room row <code>FOR UPDATE</code> se lock → overlap check → price calculate → dummy payment → guest, booking, add-ons, price lines save → commit. Error par rollback.</p></div>
+
+    <div class="q">Q6. Double booking kaise rokte ho?</div>
+    <div class="a"><p><code>SELECT ... FOR UPDATE</code> room row ko lock karta hai jab tak transaction complete na ho. Doosra request wait karta hai, phir overlap check karta hai. Overlap formula: <code>existing.check_in &lt; new.check_out AND existing.check_out &gt; new.check_in</code>. Cancelled bookings ignore hoti hain.</p></div>
+
+    <div class="q">Q7. Price kaise calculate hota hai?</div>
+    <div class="a"><p>Har raat alag. Pehle Sat/Sun check (+20%), phir Jun/Jul/Aug/Dec check (+50%), warna normal. Saari raatein jod kar room charge, phir add-ons jod kar total.</p></div>
+
+    <div class="q">Q8. Weekend aur peak season ek saath ho to?</div>
+    <div class="a"><p>Weekend pehle check hota hai, isliye sirf +20%. <code>PricingStrategyFactory</code> mein order se decide hota hai.</p></div>
+
+    <div class="q">Q9. Strategy Pattern kyun use kiya?</div>
+    <div class="a"><p>Pricing rules badal sakte hain. Har rule ek class hai jo <code>PricingStrategy</code> interface implement karti hai. Naya season add karne ke liye nayi class, <code>PricingService</code> nahi badalna. Yeh Open/Closed principle hai.</p></div>
+
+    <div class="q">Q10. Builder Pattern kyun?</div>
+    <div class="a"><p>Booking ke kai fields hain. Builder se step by step set karte hain, aur <code>build()</code> par ek hi jagah validation hoti hai. Constructor lamba aur confusing nahi hota.</p></div>
+
+    <div class="q">Q11. Facade kya hai?</div>
+    <div class="a"><p>Ek simple interface jo complicated steps chhupata hai. <code>ReservationFacade.createBooking()</code> ek call hai, lekin andar availability, pricing, payment aur save hota hai. WebServer ko yeh tafseel nahi chahiye.</p></div>
+
+    <div class="q">Q12. Password kaise store hota hai?</div>
+    <div class="a"><p>Plain text nahi. PBKDF2-HmacSHA256, 65,536 iterations, random salt. Format <code>iterations$salt$hash</code>. Login par wahi hash bana kar <code>MessageDigest.isEqual</code> se compare.</p></div>
+
+    <div class="q">Q13. Login session kaise kaam karta hai?</div>
+    <div class="a"><p>Login par 32 random bytes ka token banta hai. Server memory mein 8 ghante ke liye rakhta hai, aur cookie <code>HR_SESSION</code> (HttpOnly, SameSite=Strict) mein browser ko bhejta hai. Har API request par session dhoondha jata hai. Nahi mila to 401.</p></div>
+
+    <div class="q">Q14. Cancellation ka rule kya hai?</div>
+    <div class="a"><p>Sirf CONFIRMED booking cancel ho sakti hai, aur check-in se kam se kam 24 ghante pehle (date ke hisaab se). Cancel hone par status CANCELLED ho jata hai, room phir free dikhta hai, aur <code>PaymentService</code> console par refund message print karta hai (asli refund nahi).</p></div>
+
+    <div class="q">Q15. Check-in sirf booked date par kyun?</div>
+    <div class="a"><p>Business rule hai. Code: <code>LocalDate.now().equals(booking.getCheckIn())</code>. Kamzori: early ya late arrival handle nahi hota.</p></div>
+
+    <div class="q">Q16. Check-out par date ki shart kyun nahi?</div>
+    <div class="a"><p>Check-out sirf CHECKED_IN wali booking par hota hai, aur guest kabhi bhi nikal sakta hai. Date ki shart sirf check-in par hai.</p></div>
+
+    <div class="q">Q17. Dashboard ki revenue kaise nikalti hai?</div>
+    <div class="a"><p>Saari bookings ka total_amount jod kar, sirf CANCELLED chhod kar. Arrivals today = CONFIRMED jinka check-in aaj hai. Available tonight = aaj se kal tak free rooms.</p></div>
+
+    <div class="q">Q18. Dashboard mein SQL SUM kyun nahi?</div>
+    <div class="a"><p>Yeh ek design choice hai: sab bookings load karke Java mein loop. Chhote data ke liye theek hai. Bade data ke liye SQL aggregation behtar hai, jo future work mein hai.</p></div>
+
+    <div class="q">Q19. Foreign key aur CASCADE kyun?</div>
+    <div class="a"><p>Foreign key integrity rakhti hai (galat room ya guest save nahi). CASCADE ka matlab, booking delete hone par uske add-ons aur price lines bhi delete ho jayein, taake orphan rows na bachein.</p></div>
+
+    <div class="q">Q20. DECIMAL paise ke liye kyun?</div>
+    <div class="a"><p>Float/double mein rounding errors aate hain (jaise 0.1 + 0.2). DECIMAL(10,2) exact value rakhta hai. Money ke liye standard.</p></div>
+
+    <div class="q">Q21. Index kya hai aur yahan kyun?</div>
+    <div class="a"><p>Index ek lookup table jaisa hai jo search tez karta hai. <code>idx_booking_room_dates</code> (room_number, check_in, check_out) overlap query ko tez karta hai, kyunki yeh query room aur dates par chalti hai.</p></div>
+
+    <div class="q">Q22. Staff aur Admin mein kya farq hai?</div>
+    <div class="a"><p>Dono bookings, rooms, dashboard aur apni profile use kar sakte hain. Sirf ADMIN staff bana sakta hai (<code>/api/users</code>) aur branding/login text badal sakta hai. Check server par <code>session.role()</code> se hota hai, UI se nahi.</p></div>
+
+    <div class="q">Q23. Frontend mein ek hi HTML kyun hai?</div>
+    <div class="a"><p>Yeh Single Page Application hai. <code>index.html</code> ek baar load hoti hai, phir <code>app.js</code> hash (<code>#/rooms</code>) ke hisaab se content badalta hai. Page reload nahi hota, isliye tez lagta hai.</p></div>
+
+    <div class="q">Q24. JDBC kya hai?</div>
+    <div class="a"><p>Java Database Connectivity: Java code se SQL database se baat karne ka API. <code>DriverManager</code> connection deta hai, <code>PreparedStatement</code> queries chalata hai, aur SQL injection se bachata hai.</p></div>
+
+    <div class="q">Q25. Schema apne aap kaise banta hai?</div>
+    <div class="a"><p>Server start par <code>Database.initialize()</code> <code>db/schema.sql</code> ko <code>;</code> par tod kar chalata hai. Statements idempotent hain (<code>IF NOT EXISTS</code>, <code>INSERT IGNORE</code>), isliye dobara chalne par bhi koi duplicate nahi.</p></div>
+
+    <div class="q">Q26. Invoice kaise banta hai?</div>
+    <div class="a"><p>Web par <code>showInvoice()</code> <code>/api/bookings/{id}</code> se data laata hai. Raat-wise price <code>booking_price_lines</code> se aati hai. <code>Invoice.java</code> sirf console ke liye thi aur ab use nahi hoti.</p></div>
+
+    <div class="q">Q27. Profile photo kaise save hoti hai?</div>
+    <div class="a"><p>Frontend cropper se image crop karta hai, phir data URL (base64 text) <code>POST /api/profile/avatar</code> se bhejta hai. Database mein <code>user_profiles.avatar</code> (MEDIUMTEXT) mein save hota hai. Remove ke liye NULL save hota hai.</p></div>
+
+    <div class="q">Q28. Ek hi API call mein sab kuch kyun nahi?</div>
+    <div class="a"><p>Har feature ka apna endpoint hai, taake har call chhota aur samajh mein aane wala ho. Profile, users, settings ke handlers alag hain (<code>handleProfile</code>, <code>handleUsers</code>, <code>handleSettings</code>), aur bookings <code>route()</code> mein hain.</p></div>
+
+    <div class="q">Q29. Session expire ho jaye to kya hota hai?</div>
+    <div class="a"><p>Server 401 deta hai. Frontend ka <code>api()</code> helper user ko <code>login.html</code> par bhej deta hai.</p></div>
+
+    <div class="q">Q30. Server restart hone par kya hota hai?</div>
+    <div class="a"><p>Sessions memory mein the, to sab log out ho jate hain. Bookings database mein hain, isliye woh safe hain. Yeh ek kamzori hai aur future work hai.</p></div>
+
+    <div class="q">Q31. Pricing ko database mein kyun nahi rakha?</div>
+    <div class="a"><p>Abhi rates aur season rules code mein hardcode hain, kyunki project chhota hai. Behtari ke liye settings table mein rates rakhe ja sakte hain. Yeh future work mein hai.</p></div>
+
+    <div class="q">Q32. Payment ka kya?</div>
+    <div class="a"><p>Payment dummy hai. <code>PaymentService.processPayment</code> hamesha true deta hai. Asli project mein yahan payment gateway (Razorpay, Stripe) ka integration hoga, aur payment fail hone par rollback already hai.</p></div>
+
+    <div class="q">Q33. Unit tests hain?</div>
+    <div class="a"><p>Nahi. Yeh kamzori hai. Agar tests hote to pricing aur overlap ke liye JUnit tests likhte. Manual testing demo flow se hoti hai.</p></div>
+
+    <div class="q">Q34. Docker kyun hai?</div>
+    <div class="a"><p>Deploy ke liye. Dockerfile do stages mein hai: pehle JDK se compile, phir sirf JRE aur compiled files. Isse app kisi bhi server par ek jaisa chalta hai, aur DB settings environment variables se aati hain.</p></div>
+
+    <div class="q">Q35. Bina MySQL ke kya hota hai?</div>
+    <div class="a"><p>Main.java <code>Database.initialize()</code> mein SQLException pakadta hai, message dikhata hai ("MySQL se connect nahi ho saka") aur server start nahi hota. Yeh graceful handling hai.</p></div>
+
+    <div class="q">Q36. Default admin kab banta hai?</div>
+    <div class="a"><p>Main.java check karta hai ke users table khali hai ya nahi (<code>users.count() == 0</code>). Khali ho to <code>admin / admin123</code> banta hai, aur console warning deta hai ke password badlein.</p></div>
+
+    <div class="q">Q37. Ek hi booking ke add-on do baar add ho sakte hain?</div>
+    <div class="a"><p>Nahi. <code>BookingBuilder.addAddOn</code> <code>contains</code> check karta hai, aur database mein <code>(booking_id, addon)</code> primary key hai.</p></div>
+
+    <div class="q">Q38. Project ki sabse achhi baat kya hai?</div>
+    <div class="a"><p>Double booking ka sahi hal (transaction + row lock), clear layered design, design patterns ka sahi use, aur password security (PBKDF2). Aur koi heavy framework nahi, isliye har line samajh aati hai.</p></div>
+
+    <div class="q">Q39. Project mein kya improve karoge?</div>
+    <div class="a"><p>Pricing ko database mein laana, asli payment gateway, sessions ko database mein rakhna, unit tests, guest dedupe, aur <code>WebServer.java</code> ko chhote controllers mein todna. Yeh section 13 mein hain.</p></div>
+
+    <div class="q">Q40. Project chalane ke liye kya chahiye?</div>
+    <div class="a"><p>JDK 17+, MySQL (XAMPP ke zariye), aur <code>run.bat</code>. Browser mein <code>http://localhost:8080</code>. Default login <code>admin / admin123</code>.</p></div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>HotelRes – Hotel Reservation System · Mukammal project report</footer>
+</body>
+</html>

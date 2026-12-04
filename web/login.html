@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · HotelRes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="lp">
+
+    <!-- Hero: an isometric hotel tower showing live room availability -->
+    <section class="hero" id="hero" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="hairlines"></div>
+
+      <div class="brand-mark">
+        <span class="mark" data-brand-logo>H</span>
+        <span class="mark-text" data-brand-name>HotelRes</span>
+      </div>
+
+      <div class="scene" id="scene"></div>
+
+      <div class="chip">
+        <span class="chip-dot"></span>
+        <span data-content="chip">Room 201 · Deluxe · Available</span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow" data-brand-sub>Hospitality, orchestrated</p>
+        <h2><span data-content="headline">Every stay,</span><br><em data-content="headline_em">impeccably</em> <span data-content="headline_end">managed.</span></h2>
+        <div class="stats">
+          <div><strong data-content="stat1_value">Real-time</strong><span data-content="stat1_label">availability</span></div>
+          <div><strong data-content="stat2_value">Secure</strong><span data-content="stat2_label">staff access</span></div>
+          <div><strong data-content="stat3_value">One</strong><span data-content="stat3_label">workspace</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign-in -->
+    <section class="form-side">
+      <main class="card" aria-labelledby="loginTitle">
+        <p class="portal" data-content="portal">Staff portal</p>
+        <h1 id="loginTitle" data-content="title">Welcome back</h1>
+        <p class="sub" data-content="subtitle">Sign in to manage reservations, check-ins and billing.</p>
+
+        <div id="loginError" class="alert hidden" role="alert" aria-live="assertive"></div>
+
+        <form id="loginForm" class="form" novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" autofocus>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <span class="pw-wrap">
+              <input type="password" name="password" autocomplete="current-password">
+              <button class="pw-toggle" type="button" id="togglePw" aria-label="Show password" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </span>
+          </label>
+
+          <button class="submit" type="submit" id="loginBtn">
+            <span class="submit-label" data-content="button">Sign in</span>
+            <svg class="submit-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <footer class="foot">
+          <span data-content="footer">Authorised staff only</span>
+          <span class="dot-sep" aria-hidden="true"></span>
+          <span data-content="copyright">HotelRes © 2026</span>
+        </footer>
+      </main>
+    </section>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

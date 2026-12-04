@@ -1,0 +1,9 @@
+# Keep local-only and sensitive files out of the image
+.git
+.idea
+out
+bin
+*.iml
+db.properties
+run.bat
+README.md
